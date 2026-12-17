@@ -1,0 +1,44 @@
+{
+	"name": "pipeline5",
+	"properties": {
+		"activities": [
+			{
+				"name": "Filter1",
+				"type": "Filter",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@pipeline().parameters.array",
+						"type": "Expression"
+					},
+					"condition": {
+						"value": "@contains(item(),'bu')",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "Wait1",
+				"type": "Wait",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"waitTimeInSeconds": 3
+				}
+			}
+		],
+		"parameters": {
+			"array": {
+				"type": "array",
+				"defaultValue": [
+					"subbu",
+					"Praveen"
+				]
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-09T04:14:15Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

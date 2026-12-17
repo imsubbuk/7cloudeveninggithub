@@ -1,0 +1,16 @@
+{
+	"name": "7cloudaugeven-adf",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "e661ddb3-40c6-494e-bc66-27c842b93d91",
+		"tenantId": "5cdc429c-30e0-44f1-aaf6-71626c4c7aaa"
+	}
+}

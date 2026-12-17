@@ -1,0 +1,22 @@
+{
+	"name": "paramsqllqs",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"parameters": {
+			"dbname": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlDatabase",
+		"typeProperties": {
+			"server": "7cloudevensqlserver.database.windows.net",
+			"database": "@{linkedService().dbname}",
+			"encrypt": "mandatory",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "admin7cloudeven",
+			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQEE2RjA3RkRELUFDNTQtNEZFNi1BNjk1LTdGQjU2MkIzNkQ1QV8yZjFkNjA2ZS1jNGUwLTRjNTUtYTE1MS1mMjZmM2IzN2JlM2YiDQp9"
+		}
+	}
+}

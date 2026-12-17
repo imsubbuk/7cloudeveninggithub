@@ -1,0 +1,74 @@
+{
+	"name": "Json6",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureDataLakeStorage1",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"filename2": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().filename2",
+					"type": "Expression"
+				},
+				"fileSystem": "input-data"
+			}
+		},
+		"schema": {
+			"type": "object",
+			"properties": {
+				"DepartmentID": {
+					"type": "integer"
+				},
+				"DepartmentName": {
+					"type": "string"
+				},
+				"Location": {
+					"type": "string"
+				},
+				"Manager": {
+					"type": "string"
+				},
+				"OrderID": {
+					"type": "integer"
+				},
+				"CustomerID": {
+					"type": "integer"
+				},
+				"Amount": {
+					"type": "integer"
+				},
+				"OrderDate": {
+					"type": "string"
+				},
+				"Status": {
+					"type": "string"
+				},
+				"SaleID": {
+					"type": "integer"
+				},
+				"ProductID": {
+					"type": "integer"
+				},
+				"Quantity": {
+					"type": "integer"
+				},
+				"TotalAmount": {
+					"type": "integer"
+				},
+				"SaleDate": {
+					"type": "string"
+				}
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
