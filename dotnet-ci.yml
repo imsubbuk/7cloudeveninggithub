@@ -1,0 +1,46 @@
+name: .NET CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Find and restore solution or project
+        shell: bash
+        run: |
+          solution=$(find . -name '*.sln' -o -name '*.slnx' | head -n 1)
+          if [ -n "$solution" ]; then
+            dotnet restore "$solution"
+          else
+            project=$(find . -name '*.csproj' | head -n 1)
+            if [ -z "$project" ]; then
+              echo "No .sln, .slnx, or .csproj file found."
+              exit 1
+            fi
+            dotnet restore "$project"
+          fi
+
+      - name: Build solution or project
+        shell: bash
+        run: |
+          solution=$(find . -name '*.sln' -o -name '*.slnx' | head -n 1)
+          if [ -n "$solution" ]; then
+            dotnet build "$solution" --configuration Release --no-restore
+          else
+            project=$(find . -name '*.csproj' | head -n 1)
+            dotnet build "$project" --configuration Release --no-restore
+          fi
